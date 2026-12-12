@@ -1,21 +1,41 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Play Gilts &amp; Goblins</title><link rel="icon" href="data:,"><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#211409;color:#f7ecd0;font:16px system-ui}body{display:flex;flex-direction:column}nav{height:42px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#332316}nav a{color:inherit;font-size:13px}button{cursor:pointer;background:#697148;color:#fff6dc;border:1px solid #a3a66b;border-radius:4px;padding:10px 20px;font:inherit}nav button{font-size:12px;padding:5px 10px}#frame{flex:1;min-height:0;position:relative;width:100%}canvas{display:block;width:100%;height:100%;outline:none}#intro{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px;background:#211409}#intro p{max-width:520px;line-height:1.7;color:#cabc9a}#status{font-size:13px}a:focus-visible,button:focus-visible{outline:3px solid #ecd699;outline-offset:3px}</style></head><body><nav><a href="../">← Gilts &amp; Goblins</a><button id="fullscreen">Fullscreen</button></nav><main id="frame"><canvas id="game" tabindex="0" aria-label="Gilts and Goblins game. Mouse or touch to play; Space starts a wave and Escape pauses."></canvas><div id="intro"><h1>Gilts &amp; Goblins</h1><p>Your kingdom awaits. The first load downloads the game and its artwork. A desktop browser with hardware acceleration works best.</p><button id="start">Enter the kingdom</button><p id="status" role="status">Saves stay in this browser. No account needed.</p></div></main><script type="module">
-const start = document.querySelector('#start'), status = document.querySelector('#status');
-document.querySelector('#fullscreen').onclick = () => document.querySelector('#frame').requestFullscreen?.().catch(() => {});
-start.onclick = async () => {
-  start.disabled = true; status.textContent = 'Loading the kingdom…';
-  try {
-    const metadata = await fetch('./build.json', {cache: 'no-store'});
-    if (!metadata.ok) throw new Error('Build metadata is unavailable');
-    const {cache_key} = await metadata.json();
-    if (!/^[a-f0-9]{20}$/.test(cache_key)) throw new Error('Invalid build metadata');
-    const {default: init} = await import(`./game.js?v=${cache_key}`);
-    await init({module_or_path: `./game_bg.wasm?v=${cache_key}`});
-    document.querySelector('#intro').remove();
-    document.querySelector('#game').focus();
-  } catch (error) {
-    console.error(error);
-    status.textContent = 'The kingdom could not load. Try a current browser with hardware acceleration, or download a desktop build.';
-    start.disabled = false;
-  }
-};
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0c192b">
+  <title>Play Gilts &amp; Goblins</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/goblin-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/goblin-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="play.css">
+</head>
+<body>
+  <nav aria-label="Game controls">
+    <a id="home" href="https://kszlim.github.io/gilts-and-goblins/"><span aria-hidden="true">‹</span> Gilts &amp; Goblins</a>
+    <button id="fullscreen" hidden>Full screen</button>
+  </nav>
+  <main id="frame">
+    <div id="surface">
+      <canvas id="game" tabindex="0" aria-label="Gilts and Goblins"></canvas>
+      <section id="intro" aria-labelledby="title">
+        <div class="launch">
+          <img class="hoard" alt="" src="assets/art/menu/goblin-hoard-v1.png">
+          <div class="notice">
+            <div class="mark">
+              <img alt="" src="assets/art/menu/trademan-front-door-emblem-v1.png">
+              <p>The Gilded Siege</p>
+            </div>
+            <h1 id="title">Gilts &amp; Goblins</h1>
+            <p id="hint">Hold the walls. Balance the books.</p>
+            <button id="start">Enter the kingdom</button>
+            <progress aria-label="Downloading the game" id="loading" max="100" hidden></progress>
+            <p id="status" role="status">Your saves stay in this browser.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="launch.mjs"></script>
+</body>
+</html>

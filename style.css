@@ -1,3 +1,220 @@
-@font-face{font-family:Kingdom;src:url('heading.ttf')}@font-face{font-family:Ledger;src:url('body.ttf')}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5efdF;color:#31291f;font-family:Ledger,Georgia,serif;line-height:1.6}a{color:inherit}header,main,footer{max-width:1280px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;padding:22px 36px;border-bottom:1px solid #b8a787}header>a{text-decoration:none}.brand{display:flex;gap:12px;align-items:center;font-family:Kingdom,Georgia,serif;font-size:25px}.brand img{object-fit:contain}.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:25px;padding:85px 36px 75px}.eyebrow,.number{font:11px Ledger,sans-serif;letter-spacing:2px;color:#6c5535}.hero h1{font:clamp(42px,4.8vw,68px)/1.12 Kingdom,Georgia,serif;letter-spacing:-1.5px;margin:24px 0}.hero h1 em{font-style:normal;color:#717943}.lede{font-size:19px;max-width:440px;color:#625744}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.button{padding:13px 18px;border-radius:4px;text-decoration:none;font-size:14px}.primary{background:#3f4c36;color:#fffaeb;border:1px solid #3f4c36}.quiet{border:1px solid #b0a17f}.small{font-size:12px;color:#766b57}.hero-art{position:relative}.hero-art img{width:100%;height:auto;object-fit:contain;object-position:center;border:8px solid #e5d9bf;border-radius:12px;box-shadow:0 20px 40px #4d351315}.seal{position:absolute;bottom:-23px;right:15px;background:#967545;color:#fff9e7;border:5px double #e7d3a5;border-radius:50%;width:116px;height:116px;display:grid;place-content:center;text-align:center;font-size:11px;line-height:1.5;transform:rotate(9deg)}.pitch{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;padding:45px 36px 60px;border-top:1px solid #b8a787;border-bottom:1px solid #b8a787}.pitch h2{font:26px Kingdom,Georgia,serif}.pitch p{font-size:15px;color:#625744}.downloads{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding:65px 36px 35px}.downloads h2{font:38px/1.2 Kingdom,Georgia,serif;margin:20px 0}.download-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.download{border:1px solid #c3b497;text-decoration:none;padding:20px 18px;display:flex;flex-direction:column;justify-content:center;background:#fbf7ed;border-radius:4px}.download:hover,.button:hover{box-shadow:0 4px 12px #4938111a;transform:translateY(-1px)}.download strong{font:23px Kingdom,Georgia,serif}.download span{font-size:11px;color:#766b57;margin-top:5px}.download b{float:right;color:#423524}.download small{display:block;font:9px Ledger,sans-serif;letter-spacing:1px;color:#836741}details{margin:15px 36px 60px;font-size:13px;max-width:900px}summary{cursor:pointer}footer{border-top:1px solid #b8a787;padding:25px 36px;display:flex;justify-content:space-between;font-size:12px;color:#766b57}a:focus-visible,summary:focus-visible{outline:3px solid #8d6223;outline-offset:4px}@media(max-width:800px){header{padding:16px 20px}.brand{font-size:20px}.hero{grid-template-columns:1fr;padding:45px 20px;gap:30px}.hero-art img{height:auto}.hero-art{max-width:550px}.pitch{grid-template-columns:1fr;gap:10px;padding:35px 20px}.downloads{grid-template-columns:1fr;gap:20px;padding:40px 20px 20px}details{margin:20px}footer{padding:20px;gap:20px;flex-wrap:wrap}.hero h1{font-size:48px}.hero-copy{max-width:650px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.download:hover,.button:hover{transform:none}}
-
-header>a:last-child{white-space:nowrap}.brand{min-width:0}
+@font-face {
+  font-family: "Alegreya";
+  src: url("play/assets/fonts/AlegreyaSC-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --base: #0b192a;
+  --deep: #071321;
+  --surface: #152b44;
+  --text: #fff3d9;
+  --muted: #bfcede;
+  --gold: #ffd379;
+  --green: #78ead5;
+  --rule: #3a5671;
+  --title: "Alegreya", Georgia, serif;
+  font: 16px/1.6 system-ui, sans-serif;
+  background: var(--base);
+  color: var(--text);
+  scroll-padding-top: 1.5rem;
+}
+* { box-sizing: border-box }
+body, p, h1, h2, h3, ol, figure, dl, dd { margin: 0 }
+img, video { display: block; max-width: 100%; height: auto }
+a { color: var(--gold); text-underline-offset: .24em }
+a:hover { color: white }
+a, summary, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+a:focus-visible, button:focus-visible, video:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--green); outline-offset: 5px;
+}
+.skip { position: fixed; top: -6rem; left: 1rem; z-index: 5; padding: .65rem 1rem; background: var(--base) }
+.skip:focus { top: 1rem }
+.wrap { width: min(1180px, 90%); margin-inline: auto }
+header { background: #091827; border-bottom: 1px solid #cc9e59 }
+nav, .brand, .get, .buttons, .button, footer .wrap { display: flex; align-items: center }
+nav { min-height: 78px; gap: clamp(1rem,3vw,2.5rem) }
+nav a, .button, .text-link, footer a, .builds a { text-decoration: none; font-weight: 650 }
+nav a, .text-link, footer a { display: inline-flex; min-height: 44px; align-items: center }
+nav a { color: var(--muted); font-size: .96rem }
+.brand {
+  margin-right: auto; gap: 12px; font: 800 clamp(19px,2vw,29px)/1 var(--title);
+  color: var(--text); letter-spacing: .005em;
+}
+.get { gap: 11px; color: var(--gold); border: 1px solid #d7af66; border-radius: 7px; padding: 7px 19px }
+.get:hover { background: #172d45 }
+.hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: #142840 url("play/assets/art/world/gilded-siege-environment-base-v5.png") 50% 44% / cover;
+  border-bottom: 2px solid #a7804e;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg,#071426fa 0%,#0a1a32ea 27%,#0a1a328a 48%,#10224505 69%),
+              linear-gradient(0deg,#071426b3,transparent 33%);
+}
+.scene {
+  display: grid; grid-template-columns: 1.05fr 1fr; align-items: center;
+  min-height: clamp(550px,47vw,720px);
+}
+.intro { padding-block: clamp(3.1rem,5vw,5.8rem); text-shadow: 0 2px 8px #0309158a }
+.kicker {
+  display: flex; align-items: center; gap: 12px; text-transform: uppercase;
+  color: var(--gold); font-size: .79rem; letter-spacing: .22em; font-weight: 800;
+}
+.kicker::after {
+  content: ""; width: 64px; height: 1px; background: linear-gradient(90deg,#ffd379,transparent);
+}
+h1, h2, h3 { font: 800 1rem/1 var(--title); text-wrap: balance }
+h1 {
+  margin: 20px 0 29px -3px; font-size: clamp(76px,8.3vw,120px); line-height: .79; letter-spacing: -.025em;
+  text-shadow: 0 4px 0 #8d5631, 0 6px 0 #351e12, 0 9px 20px #071321a3;
+}
+h1 i { color: var(--gold); font-style: normal; font-size: .86em }
+.motto { font-size: clamp(1.1rem,1.8vw,1.5rem); color: var(--gold); font-weight: 680; letter-spacing: -.025em }
+.lead { margin-top: .6rem; margin-bottom: 1.75rem; font-size: clamp(16px,1.48vw,20px); max-width: 40ch; text-wrap: balance }
+.buttons { gap: 14px; flex-wrap: wrap }
+.button {
+  justify-content: center; gap: 12px; min-height: 58px; border-radius: 9px; padding: 9px 25px;
+  color: var(--text); text-shadow: none;
+}
+.play {
+  background: linear-gradient(#277b6b,#115950);
+  border: 2px solid var(--gold);
+  box-shadow: inset 0 1px #ffffff4d,0 4px #062321,0 10px 18px #03081566;
+  font-size: 1.08rem;
+}
+.play:hover { background: linear-gradient(#29937c,#14695e) }
+.secondary {
+  background: linear-gradient(#203d5d,#142841); border: 1px solid #91a7bd;
+  box-shadow: inset 0 1px #fff2,0 4px #071321;
+}
+.secondary:hover { border-color: var(--gold) }
+.small { margin-top: 1.25rem; font-size: .88rem; color: var(--muted) }
+.portrait { position: relative; width: min(110%,665px); align-self: end; margin: 1.5rem 0 1.4rem -3% }
+.portrait img { width: 100%; filter: drop-shadow(0 14px 12px #1f0f0ab3) }
+.spark { position: absolute; top: 13%; left: 21%; width: 6%; height: auto; aspect-ratio: 1; transform: translate(-50%,-50%) }
+.spark::after {
+  content: ""; display: block; width: 100%; height: 100%; background: #fffbd8;
+  clip-path: polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);
+}
+h2 { font-size: clamp(2.1rem,3.9vw,3.6rem); margin: .75rem 0 1.3rem; letter-spacing: -.015em }
+.game, .downloads { display: grid; align-items: center; gap: clamp(2rem,5vw,5rem); padding-block: clamp(4rem,7vw,7rem) }
+.game { grid-template-columns: 1.35fr 1fr }
+.reel {
+  padding: 5px; background: #14283d; border: 1px solid #efbd70; border-radius: 15px;
+  box-shadow: 0 0 0 4px #1f3145, 0 0 0 5px #83694b, 0 22px 60px #02091280;
+  overflow: hidden; max-width: 100%;
+}
+video { width: 100%; background: var(--deep); border-radius: 10px }
+.steps { padding: 0; counter-reset: steps; display: grid; gap: 18px; list-style: none; color: var(--muted) }
+.steps li { position: relative; padding-left: 42px; counter-increment: steps }
+.steps b { color: var(--text) }
+.steps li::before {
+  content: counter(steps,upper-roman); position: absolute; top: 0; left: 0;
+  border: 1px solid #ae8149; border-radius: 50%; background: #1e3047;
+  color: var(--gold); font: 800 1.12rem/1 var(--title);
+  width: 28px; aspect-ratio: 1; display: grid; place-items: center;
+}
+#paths {
+  text-align: center; padding-block: clamp(3.5rem,5vw,5rem); border-block: 1px solid #866748;
+  background: linear-gradient(#071425dd,#081626e8), url("play/assets/art/ui/guildhall-v1.png") center / cover;
+}
+#paths .kicker { justify-content: center }
+#paths .kicker::before { content:""; width:64px; height:1px; background:linear-gradient(90deg,transparent,#ffd379) }
+.paths { display: grid; grid-template-columns: repeat(5,1fr); gap: clamp(8px,1.8vw,20px); max-width: 880px; margin: 30px auto }
+.paths button {
+  display: grid; gap: 8px; justify-items: center; min-width: 0; padding: 16px 8px 12px;
+  border: 1px solid #677e96; background: linear-gradient(#223b59,#10243af7); border-radius: 12px;
+  cursor: pointer; color: var(--text); font: 800 clamp(17px,2vw,24px)/1.1 var(--title);
+}
+.paths button[aria-pressed="true"] {
+  outline: 2px solid var(--gold); outline-offset: -2px; color: var(--gold);
+  background: linear-gradient(#225a63,#143248); box-shadow: 0 8px 25px #061220cc;
+}
+.paths button:hover { border-color: var(--gold) }
+.paths img { width: clamp(55px,6.6vw,84px); filter: drop-shadow(0 3px 4px #071321c9) }
+#path-summary { max-width: 660px; margin-inline: auto; min-height: 118px }
+h3 { font-size: clamp(1.5rem,2.5vw,2rem); margin-bottom: .7rem }
+#path-summary p { text-wrap: pretty; color: #d9e6f1; font-size: 1.05rem }
+.text-link { gap: 12px; font-size: 1.1rem; margin-top: 8px }
+.downloads { grid-template-columns: 1fr 1.25fr; gap: 2.25rem 5rem }
+.downloads p:not(.kicker) { color: var(--muted) }
+.builds { display: grid; gap: 10px }
+.builds a {
+  display: grid; grid-template-columns: 1fr auto 24px; gap: 18px; align-items: center;
+  border-radius: 9px; border: 1px solid #45617f; background: var(--surface); padding: 15px 20px;
+  color: var(--text);
+}
+.builds a::after { content: "↓"; color: var(--gold); justify-self: end; font-size: 1.4rem }
+.builds a:hover { border-color: var(--gold); background: #1e3a55 }
+.builds span { font-size: .9rem; font-weight: 500; color: var(--muted) }
+details { grid-column: 1 / -1; border-top: 1px solid var(--rule); padding-top: 12px }
+summary { min-height: 44px; line-height: 44px; cursor: pointer; color: var(--gold); font-weight: 650 }
+dl { margin-top: 1rem; display: grid; grid-template-columns: 104px 1fr; gap: 10px; max-width: 920px }
+dt { font-weight: 700 }
+dd { color: var(--muted) }
+footer { background: var(--deep); color: var(--muted); font-size: .9rem }
+footer .wrap { padding-block: 20px; justify-content: space-between; gap: .5rem; flex-wrap: wrap }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes glint { 0%, 62%, 100% { transform: scale(.15) rotate(0); opacity: 0 } 75% { transform: scale(1.35) rotate(70deg); opacity: 1 } }
+  .spark::after { animation: glint 4s ease-in-out infinite }
+  .button, .paths img { transition: transform .18s ease }
+  .button:hover { transform: translateY(-2px) }
+  .paths button:is(:hover,[aria-pressed=true]) img { transform: translateY(-4px) }
+}
+@media (max-width: 960px) {
+  .scene { grid-template-columns: 1.15fr 1fr; min-height: 480px }
+  .button { padding-inline: 14px; font-size: .98rem }
+  .buttons { gap: 10px }
+  .game, .downloads { grid-template-columns: 1fr; gap: 2rem; max-width: 740px }
+  .game .reel { grid-row: 2 }
+  .chapter { display: none }
+}
+@media (max-width: 730px) {
+  nav { min-height: 66px }
+  .brand { gap: 6px }
+  .brand img { width: 41px }
+  .get { padding-inline: 12px; font-size: .87rem }
+  .hero { background-position: 58% top; background-size: auto 65%; background-repeat: no-repeat }
+  .hero::before {
+    background: linear-gradient(0deg,#0b192a 0%,#0b192a 36%,#0b192ae8 44%,#0b192a60 63%,transparent 83%);
+  }
+  .scene { display: flex; flex-direction: column-reverse; min-height: 0; text-align: center }
+  .portrait { margin: 15px auto -42px; width: min(76vw,37svh,335px); align-self: center; z-index: -1 }
+  .intro { padding: 0 0 2rem; width: 100% }
+  .intro .kicker { display: none }
+  h1 { font-size: clamp(48px,11.8vw,76px); line-height: .96; margin: 16px auto 14px }
+  h1 br { display: none }
+  .lead { margin: 10px auto 20px }
+  .motto { font-size: 1.09rem }
+  .buttons { justify-content: center }
+  .small { margin-top: 18px }
+  .paths { grid-template-columns: repeat(6,1fr); max-width: 500px; gap: 8px; margin: 23px auto }
+  .paths button { grid-column: span 2; padding: 11px 2px; font-size: clamp(15px,4.3vw,19px) }
+  .paths button:nth-child(4) { grid-column: 2 / span 2 }
+  .paths img { width: 54px }
+  #path-summary { min-height: 164px }
+  .game, .downloads { padding-block: 3.1rem }
+  .builds a { gap: 5px; padding: 10px 14px; grid-template-columns: 1fr auto }
+  .builds a span { grid-column: 1 }
+  .builds a::after { grid-column: 2; grid-row: 1 / 3 }
+  dl { display: block }
+  dd { margin-bottom: 1rem }
+}
+@media (max-width: 450px) {
+  .buttons .button { width: 100%; max-width: 360px; min-height: 50px }
+  .button img { width: 30px }
+  .wrap { width: 91% }
+  .brand { font-size: 18px }
+  .get { padding: 6px 10px }
+}
+@media (max-width: 360px) {
+  .brand img { width: 32px }
+  .get span { display: none }
+  .brand { font-size: 16px }
+  .get { font-size: .8rem }
+  .portrait { margin-bottom: -24px }
+  .paths button { font-size: 14px }
+}

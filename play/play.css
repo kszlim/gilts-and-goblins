@@ -1,0 +1,124 @@
+@font-face {
+  font-family: Alegreya;
+  src: url(assets/fonts/AlegreyaSC-ExtraBold.ttf) format("truetype");
+  font-weight: 800;
+  font-display: swap;
+}
+:root {
+  --night: #0c192b;
+  --panel: #152942;
+  --brass: #ffd576;
+  --ivory: #fff5dd;
+  --silver: #c0d1df;
+  color-scheme: dark;
+  font: 16px/1.45 system-ui, sans-serif;
+  background: var(--night);
+  color: var(--ivory);
+}
+* { box-sizing: border-box }
+html, body { width: 100%; height: 100%; margin: 0; overscroll-behavior: none }
+body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden }
+nav {
+  display: flex; flex: none; justify-content: space-between; align-items: center;
+  min-height: 44px; background: var(--panel); border-bottom: 1px solid #405673;
+  padding: env(safe-area-inset-top) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));
+}
+nav a, nav button {
+  display: inline-flex; align-items: center; gap: 9px; color: var(--ivory);
+  font-size: 14px; font-weight: 600; min-height: 44px; text-decoration: none;
+}
+nav a span { font: 28px/1 Georgia,serif; color: var(--brass) }
+nav a:hover, nav button:hover { color: var(--brass) }
+button { cursor: pointer; border: 0; padding: 0; font: inherit; background: none }
+[hidden] { display: none !important }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--brass); outline-offset: -3px }
+#frame {
+  flex: 1; min-height: 0; width: 100%; background: var(--night);
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+#frame:fullscreen { padding-top: env(safe-area-inset-top) }
+#surface { width: 100%; height: 100%; position: relative; overflow: hidden }
+/* Winit can request a pixel size when reconciling a high-DPI drawing
+   buffer. Keep the CSS hit area tied to the responsive parent. */
+canvas { display: block; width: 100% !important; height: 100% !important; min-width: 0 !important; min-height: 0 !important; outline: none; touch-action: none; user-select: none; -webkit-touch-callout: none }
+#intro {
+  position: absolute; inset: 0; display: flex; overflow: auto;
+  background: radial-gradient(ellipse at 72% 42%,#365f77 0,#142d48 47%,#081524 90%);
+}
+.launch {
+  display: flex; align-items: center; flex-direction: row-reverse;
+  justify-content: center; width: min(1140px,100%); margin: auto;
+  padding: clamp(16px,4vw,60px); gap: clamp(14px,2vw,36px);
+}
+.hoard { width: min(48%,72vh); height: auto; filter: drop-shadow(0 15px 20px #06142780) }
+.notice { width: min(510px,52%); text-align: center; color: var(--ivory) }
+.mark { display: flex; align-items: center; gap: 12px; justify-content: center; color: var(--brass) }
+.mark img { width: 54px; height: 54px }
+.mark p { text-transform: uppercase; font-size: 13px; font-weight: 800; letter-spacing: .19em; margin: 0 }
+h1 { font: 800 clamp(32px,5.8vw,70px)/1 Alegreya, Georgia, serif; margin: 16px 0; text-wrap: balance }
+#hint { max-width: 39ch; margin: auto; color: #deeaf4; text-wrap: pretty }
+#start {
+  display: block; width: min(100%,340px); min-height: 56px; padding: 10px 18px;
+  margin: 28px auto 0; border: 2px solid var(--brass); border-radius: 10px;
+  background: linear-gradient(#237767,#10514e); box-shadow: 0 4px 0 #0b3839,0 8px 18px #08152480;
+  color: var(--ivory); font-weight: 750; font-size: 18px;
+}
+#start:hover { background: #196c62 }
+#start:active { transform: translateY(2px) }
+#start:disabled { background: #214b60; cursor: progress }
+#start:focus-visible { outline-offset: 4px }
+#status { color: var(--silver); font-size: 14px; margin: 18px 0 0; min-height: 2.9em }
+#status a {
+  display: inline-flex; min-height: 44px; align-items: center;
+  color: var(--brass); font-weight: 700; text-underline-offset: 3px;
+}
+@media (max-aspect-ratio: 4/5) {
+  .launch { flex-direction: column; padding: 16px 24px; gap: 13px }
+  .hoard { width: min(66vw,36dvh,320px) }
+  .notice { width: 100% }
+  .mark img { width: 38px; height: 38px }
+  h1 { font-size: clamp(34px,11vw,56px); margin: 10px 0 }
+  #start { margin-top: 20px }
+}
+@media (max-aspect-ratio: 4/5) and (max-height: 660px) {
+  .launch { padding: 12px 20px; gap: 8px }
+  .hoard { width: min(58vw,27dvh) }
+  .mark img { width: 32px; height: 32px }
+  #start { margin-top: 14px; min-height: 48px }
+  #status { margin-top: 14px }
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  .launch { padding: 10px 20px }
+  .hoard { width: min(37vw,72dvh) }
+  .mark { display: none }
+  h1 { font-size: clamp(30px,5.6vw,48px); margin: 0 0 9px }
+  #hint { font-size: 14px }
+  #start { margin-top: 14px; min-height: 46px; font-size: 16px }
+  #status { min-height: 0; font-size: 12px; margin-top: 12px }
+}
+progress {
+  display: block; width: min(100%,340px); height: 7px; overflow: hidden;
+  margin: 14px auto 0; border: 0; border-radius: 5px; background: #071422;
+  accent-color: var(--brass);
+}
+progress::-webkit-progress-bar { background:#071422 }
+progress::-webkit-progress-value { background:linear-gradient(90deg,#d5871e,#ffe19b) }
+/* After the engine, show activity while files decode and shaders warm. */
+progress:indeterminate {
+  background: linear-gradient(100deg, #1a4250 26%, #54c5b5 43%, #ffe19b 50%, #54c5b5 57%, #1a4250 74%);
+  background-size: 250% 100%;
+  background-position: 50% 0;
+}
+progress:indeterminate::-webkit-progress-bar { background: transparent }
+progress:indeterminate::-moz-progress-bar { background: transparent }
+@media (prefers-reduced-motion: no-preference) {
+  progress:indeterminate { animation: gates 1.8s ease-in-out infinite alternate }
+}
+@keyframes gates {
+  from { background-position: 100% 0 }
+  to { background-position: 0 0 }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  html[data-controls="touch"] body:has(#game[data-stage="run"]) nav { display:none }
+  html[data-controls="touch"] body:has(#game[data-stage="run"]) #frame { padding-top: env(safe-area-inset-top) }
+}

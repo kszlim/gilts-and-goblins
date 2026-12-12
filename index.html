@@ -1,17 +1,117 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A whimsical castle defense game with a very serious bond market. Play Gilts & Goblins."><title>Gilts &amp; Goblins — Defend your castle. Mind your interest rates.</title><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css"></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b192a">
+  <meta name="description" content="A castle defense game with a working bond market. Recruit a hero, master spells or build a fortune. Play Gilts &amp; Goblins in your browser.">
+  <title>Gilts &amp; Goblins · The Gilded Siege</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="play/icons/goblin-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="play/icons/goblin-180.png">
+  <link rel="manifest" href="play/manifest.webmanifest">
+  <link rel="preload" href="play/assets/fonts/AlegreyaSC-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
 <body>
-<header><a class="brand" href="./"><img src="icon.png" alt="" width="48" height="48">Gilts &amp; Goblins</a><a href="#downloads">Get the game <span aria-hidden="true">↗</span></a></header>
-<main>
-<section class="hero"><div class="hero-copy"><p class="eyebrow">CASTLE DEFENSE · ECONOMIC MISCHIEF</p><h1>A kingdom built<br>on <em>borrowed gold.</em></h1><p class="lede">Raise an army. Weather the waves. Discover that goblins are only your second biggest problem when interest rates rise.</p><div class="actions"><a class="button primary" href="play/" id="play-link">Play in your browser <span aria-hidden="true">→</span></a><a class="button quiet" href="#downloads">Download the nightly</a></div><p class="small">Free to play · No account · An evolving work in progress</p></div><div class="hero-art"><img src="castle.png" alt="Gilts and Goblins gameplay: four tower types and an army defend the castle" width="1920" height="1080"><span class="seal">KEEP THE CASTLE.<br>MIND THE COUPONS.</span></div></section>
-<section class="pitch" aria-label="How the game works"><article><span class="number">01 / THE SIEGE</span><h2>Hold the common.</h2><p>Recruit soldiers, archers, knights, and mages to meet increasingly unruly waves. Every survivor has an upkeep bill.</p></article><article><span class="number">02 / THE TREASURY</span><h2>Make your gold work.</h2><p>Balance cash, bonds, and borrowing through rate hikes, inflation, and credit crunches. Tomorrow’s army needs today’s good decisions.</p></article><article><span class="number">03 / YOUR REIGN</span><h2>Choose your kind of power.</h2><p>Become a Hero, Archmage, Warlord, or Tycoon. Four commitments. Four ways to see how long your kingdom can last.</p></article></section>
-<section class="downloads" id="downloads"><div><p class="eyebrow">FRESH FROM THE ROYAL WORKSHOP</p><h2>Take the kingdom with you.</h2><p>Nightlies contain the latest development build and may have rough edges.</p><p id="build-status" class="small">Checking the latest build…</p></div><div class="download-grid">
-<a class="download" data-asset="gilts-goblins-windows-x86_64.zip" href="https://github.com/kszlim/gilts-and-goblins/releases/latest"><strong>Windows</strong><span>Intel / AMD 64-bit · ZIP <b aria-hidden="true">↓</b></span></a>
-<a class="download" data-asset="gilts-goblins-macos-arm64.zip" href="https://github.com/kszlim/gilts-and-goblins/releases/latest"><strong>macOS</strong><span>Apple silicon · ZIP <b aria-hidden="true">↓</b></span></a>
-<a class="download" data-asset="gilts-goblins-linux-x86_64.AppImage" href="https://github.com/kszlim/gilts-and-goblins/releases/latest"><strong>Linux</strong><span>Intel / AMD 64-bit · AppImage <b aria-hidden="true">↓</b></span></a>
-<a class="download" data-asset="gilts-goblins-android-arm64.apk" href="https://github.com/kszlim/gilts-and-goblins/releases/latest"><strong>Android <small>EARLY BUILD</small></strong><span>ARM64 · Sideload APK <b aria-hidden="true">↓</b></span></a>
-</div></section>
-<details><summary>Install notes &amp; controls</summary><p>Windows: extract the ZIP and run gilts-goblins.exe. macOS: extract the ZIP and open Gilts &amp; Goblins.app; this preview is ad-hoc signed and has not been Apple notarized. Linux: make the AppImage executable, then launch it (Ubuntu 22.04 or newer recommended). Android: install the APK and play in landscape; this early build may need further device-specific polish.</p><p>Use the mouse or touch to interact. Space starts a wave from the shop; Esc pauses. Browser saves stay in this browser’s local storage and are removed if you clear site data. The browser preview is currently silent and works best on a desktop with hardware acceleration.</p></details>
-</main><footer><span>Gilts &amp; Goblins <span aria-hidden="true">✦</span> A little fiscal fantasy.</span><a href="https://github.com/kszlim/gilts-and-goblins/releases">All builds &amp; checksums ↗</a></footer>
-<script src="site.js" defer></script></body></html>
+  <a class="skip" href="#game">Skip to game</a>
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="./"><img src="icon.png" alt="" width="50" height="50">Gilts &amp; Goblins</a>
+      <a class="chapter" href="#game">How to play</a>
+      <a class="chapter" href="#paths">Paths of power</a>
+      <a class="get" href="#downloads">Downloads <span aria-hidden="true">↓</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap scene">
+        <div class="intro">
+          <p class="kicker"><span aria-hidden="true">✦</span> The Gilded Siege</p>
+          <h1 id="title">Gilts <i>&amp;</i><br> Goblins</h1>
+          <p class="motto">Hold the walls. Balance the books.</p>
+          <p class="lead">Your army wants paying. The bank wants interest. The goblins just want in.</p>
+          <div class="buttons">
+            <a class="button play" href="play/" id="play-link"><img src="play/assets/art/menu/trademan-front-door-emblem-v1.png" alt="" width="34" height="34">Play in browser</a>
+            <a class="button secondary" href="#downloads">Get the game</a>
+          </div>
+          <p class="small">Free to play &nbsp; · &nbsp; No account needed</p>
+        </div>
+        <div class="portrait" aria-hidden="true">
+          <img src="play/assets/art/menu/goblin-hoard-v1.png" width="1254" height="1254" alt="" fetchpriority="high">
+          <span class="spark"></span>
+        </div>
+      </div>
+    </section>
+    <section id="game" class="wrap game">
+      <div class="reel">
+        <video src="play/preview.mp4" controls playsinline preload="none" poster="castle.png"
+               aria-label="22 seconds of gameplay with spells, workshop upgrades, the Treasury and Hero tactics"
+               width="1280" height="720">
+          <track kind="captions" src="play/preview.vtt" srclang="en" label="English">
+          Watch the <a href="play/preview.mp4">gameplay preview</a>.
+        </video>
+      </div>
+      <div>
+        <p class="kicker">Your first wave</p>
+        <h2>Make every coin count.</h2>
+        <ol class="steps">
+          <li><b>Hold the line.</b> Tap or click a goblin to attack. Hold to keep firing, then aim at the next threat.</li>
+          <li><b>Spend the bounty.</b> Between waves, visit the workshop to strengthen the castle, recruit troops or research spells.</li>
+          <li><b>Watch the payroll.</b> Buy a bond for future income or keep enough gold on hand to pay the army after the next wave.</li>
+        </ol>
+      </div>
+    </section>
+    <section id="paths" aria-labelledby="paths-title">
+      <div class="wrap">
+        <p class="kicker">One choice per run</p>
+        <h2 id="paths-title">Five paths of power</h2>
+        <div class="paths" role="group" aria-label="Explore the five paths">
+          <button aria-pressed="true" aria-controls="path-summary" data-path="hero">
+            <img src="play/assets/art/paths/hero-crest-v1.png" width="84" height="84" alt="">Hero</button>
+          <button aria-pressed="false" aria-controls="path-summary" data-path="archmage">
+            <img src="play/assets/art/paths/archmage-crest-v1.png" width="84" height="84" alt="">Archmage</button>
+          <button aria-pressed="false" aria-controls="path-summary" data-path="warlord">
+            <img src="play/assets/art/paths/warlord-crest-v1.png" width="84" height="84" alt="">Warlord</button>
+          <button aria-pressed="false" aria-controls="path-summary" data-path="tycoon">
+            <img src="play/assets/art/paths/tycoon-crest-v1.png" width="84" height="84" alt="">Tycoon</button>
+          <button aria-pressed="false" aria-controls="path-summary" data-path="clickmaster">
+            <img src="play/assets/art/paths/clickmaster-crest-v1.png" width="84" height="84" alt="">ClickMaster</button>
+        </div>
+        <div id="path-summary" aria-live="polite">
+          <h3>Lead with a champion</h3>
+          <p>Choose a Warrior, Ranger or Mage. Give orders between waves to guard the castle, pursue priority targets, kite enemies or take a balanced approach.</p>
+        </div>
+        <a class="text-link" href="play/">Start a run <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <section id="downloads" class="wrap downloads" aria-labelledby="downloads-title">
+      <div>
+        <p class="kicker">Downloads</p>
+        <h2 id="downloads-title">Take the kingdom with you.</h2>
+        <p>Get the latest development build or <a href="play/">play in your browser</a>.</p>
+        <p id="build-status" class="small" role="status">Checking the latest build…</p>
+      </div>
+      <div class="builds">
+        <a data-asset="gilts-goblins-windows-x86_64.zip" href="https://github.com/kszlim/gilts-and-goblins/releases/latest"><strong>Windows</strong><span>x86-64 · ZIP</span></a>
+        <a data-asset="gilts-goblins-macos-arm64.zip" href="https://github.com/kszlim/gilts-and-goblins/releases/latest"><strong>macOS</strong><span>Apple silicon · ZIP</span></a>
+        <a data-asset="gilts-goblins-linux-x86_64.AppImage" href="https://github.com/kszlim/gilts-and-goblins/releases/latest"><strong>Linux</strong><span>x86-64 · AppImage</span></a>
+        <a data-asset="gilts-goblins-android-arm64.apk" href="https://github.com/kszlim/gilts-and-goblins/releases/latest"><strong>Android</strong><span>ARM64 · APK</span></a>
+      </div>
+      <details>
+        <summary>Installation and controls</summary>
+        <dl>
+          <dt>Browser</dt><dd>Use a browser with WebGL 2 and hardware acceleration. The game chooses touch or desktop controls on launch. Saves stay in this browser and are lost if you clear site data.</dd>
+          <dt>Phone</dt><dd>Turn sideways for the widest view. Swipe to browse the workshop. Select a spell, drag to aim, then release to cast.</dd>
+          <dt>Desktop</dt><dd>Press Esc to pause. In the workshop, use 1–7 for sections, A / R / T for All, Ready or Skill tree and Space for the next wave. On a controller, use the triggers for sections and the west face button to cycle views.</dd>
+          <dt>Windows</dt><dd>Extract the ZIP and run gilts-goblins.exe.</dd>
+          <dt data-platform="macos">macOS</dt><dd data-platform="macos">Extract the ZIP, then open Gilts &amp; Goblins.app. This preview is ad hoc signed and lacks Apple notarization.</dd>
+          <dt>Linux</dt><dd>Make the AppImage executable, then launch it. Ubuntu 22.04 or newer is recommended.</dd>
+          <dt>Android</dt><dd>Install the preview APK on an ARM64 device and play in landscape.</dd>
+        </dl>
+      </details>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>Gilts &amp; Goblins</span><a href="https://github.com/kszlim/gilts-and-goblins/releases">All builds and checksums ↗</a></div></footer>
+</body>
+</html>
