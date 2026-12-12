@@ -17,15 +17,15 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Assemble site and released browser game
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir _site
           cp index.html style.css site.js icon.png castle.png heading.ttf body.ttf *.txt _site/
-          cp -R play _site/play
+          mkdir -p _site/play
           touch _site/.nojekyll
           if test -f latest.json; then cp latest.json _site/; fi
           build_manifest='latest.json'
@@ -38,11 +38,11 @@ jobs:
             gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern gilts-goblins-web.zip --dir "$RUNNER_TEMP"
             unzip -q -o "$RUNNER_TEMP/gilts-goblins-web.zip" -d _site/play
           fi
-          # The page wrapper can receive site fixes independently of compiled WASM.
-          cp play/index.html _site/play/index.html
-      - uses: actions/upload-pages-artifact@v3
+          # The page wrapper and preview can change independently of WASM.
+          cp -R play/. _site/play/
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
           retention-days: 1
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: deployment
