@@ -1,4 +1,4 @@
-import { detectControls, supportsGraphics, trackDownload, waitForArt } from './controls.mjs';
+import { controlHint, detectControls, supportsGraphics, trackDownload, waitForArt } from './controls.mjs?v=922ac4af5fde873298ce';
 
 const canvas = document.querySelector('#game');
 const start = document.querySelector('#start');
@@ -14,9 +14,7 @@ function chooseControls() {
   document.documentElement.dataset.controls = controls;
   // Bevy reads this value when it constructs the shared game plugin.
   canvas.dataset.controls = controls;
-  const help = controls === 'touch'
-    ? 'Tap or hold to attack. Swipe to browse upgrades. Turn your phone sideways for a wider battlefield.'
-    : 'Click or hold to attack. Press Space in the workshop to start the next wave and Esc to pause.';
+  const help = controlHint(controls, window.innerWidth, window.innerHeight);
   hint.textContent = help;
   canvas.setAttribute('aria-label', 'Gilts and Goblins. ' + help);
 }
@@ -36,6 +34,10 @@ if (document.fullscreenEnabled && frame.requestFullscreen) {
 canvas.addEventListener('contextmenu', event => event.preventDefault());
 
 let starting = false;
+function rotated() {
+  if (!starting && !start.disabled && intro.isConnected) chooseControls();
+}
+window.addEventListener('resize', rotated);
 start.addEventListener('click', async () => {
   // Winit can only attach one runtime to this canvas. A failed runtime
   // needs a fresh page, unlike a failed network request before init.
@@ -80,8 +82,8 @@ start.addEventListener('click', async () => {
     // empty canvas on a slow first visit. Older builds have no ready marker.
     if (bytes) {
       loading.removeAttribute('value');
-      loading.setAttribute('aria-label', 'Preparing the valley');
-      start.textContent = 'Preparing the valley…';
+      loading.setAttribute('aria-label', 'Preparing Aster Pass');
+      start.textContent = 'Preparing Aster Pass…';
       status.textContent = 'Loading artwork and sound…';
       let reported = -Infinity;
       await waitForArt(canvas, {
@@ -93,6 +95,8 @@ start.addEventListener('click', async () => {
         }
       });
     }
+    window.removeEventListener('resize', rotated);
+    intro.dispatchEvent(new Event('enter-game'));
     intro.remove();
     canvas.focus();
   } catch (error) {

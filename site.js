@@ -7,11 +7,11 @@ const playstyles = {
   archmage: ['Command the elements',
     'Unlock all five spells. Freeze a charging horde, mark the ground for a meteor or call down a storm. Faster cooldowns give you more chances to turn the tide.'],
   warlord: ['Field a stronger army',
-    'Lead tougher, faster soldiers with lower upkeep. Put Clerics behind the front line and send Berserkers into the fray when the time is right.'],
+    'Pay less upkeep for a stronger army. Recruit Clerics to heal wounded soldiers or Berserkers who attack faster below half health.'],
   tycoon: ['Bankroll the defense',
-    'Start with banking, loans and tax collection. Lock in interest or hedge inflation, then turn profits into stronger troops with bonuses on late Army Damage and Army Health upgrades.'],
-  clickmaster: ['Take every shot yourself',
-    'Give up recruitment for a tougher castle and stronger, faster clicks. Build a combo, hit crowded lanes and make each critical strike count.'],
+    'Start with banking, loans and taxes. Lock in a yield or hedge inflation, then fund Army Damage and Army Health for bigger gains at high ranks.'],
+  clickmaster: ['Keep a combo going',
+    'Give up recruiting for 50% more castle health and stronger clicks. Tap a priority target, hold to attack or turn on AUTO. Research splash damage to hit a crowd.'],
 };
 for (const path of paths) {
   path.addEventListener('click', () => {

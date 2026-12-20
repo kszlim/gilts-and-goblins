@@ -1,6 +1,6 @@
 @font-face {
   font-family: Alegreya;
-  src: url(assets/fonts/AlegreyaSC-ExtraBold.ttf) format("truetype");
+  src: url(assets/fonts/AlegreyaSC-ExtraBold.ttf?v=d485e1fea222301f8600) format("truetype");
   font-weight: 800;
   font-display: swap;
 }
@@ -40,7 +40,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--brass); outline
 #surface { width: 100%; height: 100%; position: relative; overflow: hidden }
 /* Winit can request a pixel size when reconciling a high-DPI drawing
    buffer. Keep the CSS hit area tied to the responsive parent. */
-canvas { display: block; width: 100% !important; height: 100% !important; min-width: 0 !important; min-height: 0 !important; outline: none; touch-action: none; user-select: none; -webkit-touch-callout: none }
+#game { display: block; width: 100% !important; height: 100% !important; min-width: 0 !important; min-height: 0 !important; outline: none; touch-action: none; user-select: none; -webkit-touch-callout: none }
 #intro {
   position: absolute; inset: 0; display: flex; overflow: auto;
   background: radial-gradient(ellipse at 72% 42%,#365f77 0,#142d48 47%,#081524 90%);

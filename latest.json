@@ -1,51 +1,51 @@
 {
   "product": "Gilts & Goblins",
-  "version": "0.1.5",
-  "tag": "nightly-20261212-195448-13512ea36c-1",
-  "date": "2026-12-12T19:54:49.602604+00:00",
-  "source_commit": "13512ea36c0863b9df93cc0ff97de1d3b2a334da",
-  "packaging_commit": "7b316ecde1d5501baaa4e52a7408e204e5648eca",
-  "source_run_id": "48969630001",
-  "windows_package_run_id": "48969630001",
-  "linux_build_run_id": "48969630001",
-  "android_package_commit": "d53cf0c7c9ee34d180e5e0cbfd50f5fe00b50e98",
+  "version": "0.1.6",
+  "tag": "nightly-20261220-090257-2a763c9d31-1",
+  "date": "2026-12-20T09:02:58.282351+00:00",
+  "source_commit": "2a763c9d31bab346169e519cffc445ce3bdce960",
+  "packaging_commit": "2a763c9d31bab346169e519cffc445ce3bdce960",
+  "source_run_id": "50602755174",
+  "windows_package_run_id": "50602755174",
+  "linux_build_run_id": "50602755174",
+  "android_package_commit": "2a763c9d31bab346169e519cffc445ce3bdce960",
   "skipped_platforms": [],
-  "validation_note": "Five-path balance testing is still in progress. This build includes the first tuning changes. The Windows ZIP is unsigned. It opened on Windows Server 2025 but lost its graphics device on the Server 2022 software renderer. Android touch and pause were tested on an emulator.",
+  "validation_note": "The unsigned Windows build opened on Windows Server 2025. On a small desktop, maximize the window if the bottom of the menu is offscreen. The Linux AppImage and the Mac app also passed launch checks. Android touch, Settings and resume were tested on an x86_64 emulator. Physical phone frame rates remain unmeasured. The new balance experiments are separate from this release.",
   "arc_build_run_id": null,
-  "web_build_run_id": "48969630001",
-  "android_build_run_id": "48972291989",
-  "windows_smoke_run_id": "48973645874",
-  "fingerprint": "54b7772017b22ecef34db0a3c8378522f099965313519232a40bd54065233f67",
+  "web_build_run_id": "50602755174",
+  "android_build_run_id": "50602755174",
+  "windows_smoke_run_id": "50602755174",
+  "fingerprint": "45eeb6ae529de48ea4f321f1bcd0c8dbd542217c4a7d4724ded985be3e48bacf",
   "assets": [
     {
       "name": "gilts-goblins-android-arm64.apk",
-      "size": 146688540,
-      "sha256": "5cd12a4cd9fec0bd3e1d9005a34fe375aec97f901173507ee89ac2213128538a",
-      "url": "https://github.com/kszlim/gilts-and-goblins/releases/download/nightly-20261212-195448-13512ea36c-1/gilts-goblins-android-arm64.apk"
+      "size": 105789177,
+      "sha256": "45dfb587afa3d673ea0f9260e010d18df508897e1c3f01ca491b0a8d9bf5b15f",
+      "url": "https://github.com/kszlim/gilts-and-goblins/releases/download/nightly-20261220-090257-2a763c9d31-1/gilts-goblins-android-arm64.apk"
     },
     {
       "name": "gilts-goblins-linux-x86_64.AppImage",
-      "size": 76720632,
-      "sha256": "a6a1b9025adeeae3b4a7e1ed261d6421e82513e8fd6c160d8a64774aa498d1a7",
-      "url": "https://github.com/kszlim/gilts-and-goblins/releases/download/nightly-20261212-195448-13512ea36c-1/gilts-goblins-linux-x86_64.AppImage"
+      "size": 35449336,
+      "sha256": "c3c74f5248a3b22d7d8e8ce3323c68f87bda627e263f74a05322f815e2d980ee",
+      "url": "https://github.com/kszlim/gilts-and-goblins/releases/download/nightly-20261220-090257-2a763c9d31-1/gilts-goblins-linux-x86_64.AppImage"
     },
     {
       "name": "gilts-goblins-macos-arm64.zip",
-      "size": 76560089,
-      "sha256": "c18c00deb9551355113acb1913e1c72834c6c86986f2b3d50839a7f14e896633",
-      "url": "https://github.com/kszlim/gilts-and-goblins/releases/download/nightly-20261212-195448-13512ea36c-1/gilts-goblins-macos-arm64.zip"
+      "size": 33117222,
+      "sha256": "838af90a59d493a8da1af1e58b648fca349b5540140d5d47a499f1477cd980e4",
+      "url": "https://github.com/kszlim/gilts-and-goblins/releases/download/nightly-20261220-090257-2a763c9d31-1/gilts-goblins-macos-arm64.zip"
     },
     {
       "name": "gilts-goblins-web.zip",
-      "size": 61928365,
-      "sha256": "d715cd984ab49c0c904477801cbc550984c28b4defbc6d86ab2c36001949de0c",
-      "url": "https://github.com/kszlim/gilts-and-goblins/releases/download/nightly-20261212-195448-13512ea36c-1/gilts-goblins-web.zip"
+      "size": 19790563,
+      "sha256": "5e9d2a1db91ffe52c7acf3a66f517f7094ce8ca8ffc43855446a5a8aff3c127f",
+      "url": "https://github.com/kszlim/gilts-and-goblins/releases/download/nightly-20261220-090257-2a763c9d31-1/gilts-goblins-web.zip"
     },
     {
       "name": "gilts-goblins-windows-x86_64.zip",
-      "size": 75791586,
-      "sha256": "3a45fac9fc452984322c1c594f231a051a30c640cf9763cf3f0e5a911fa3f181",
-      "url": "https://github.com/kszlim/gilts-and-goblins/releases/download/nightly-20261212-195448-13512ea36c-1/gilts-goblins-windows-x86_64.zip"
+      "size": 34277470,
+      "sha256": "97eb748848817ac52aafeb68c4b13431e0c72f2a5e60bf0049e246dae38f87de",
+      "url": "https://github.com/kszlim/gilts-and-goblins/releases/download/nightly-20261220-090257-2a763c9d31-1/gilts-goblins-windows-x86_64.zip"
     }
   ]
 }

@@ -5,6 +5,14 @@ export function controlsFor({ phone, coarse, hover, touchPoints }) {
   return phone || (coarse && !hover && touchPoints > 0) ? 'touch' : 'desktop';
 }
 
+export function controlHint(kind, width, height) {
+  if (kind !== 'touch') {
+    return 'Click or hold an enemy to attack. In the workshop, Space starts the next wave. Esc pauses combat.';
+  }
+  const action = width < height ? 'Turn sideways for a wider battlefield.' : 'Drag to aim a spell.';
+  return 'Tap or hold to attack. Swipe through upgrades. ' + action;
+}
+
 export function detectControls(browser) {
   const { navigator } = browser;
   return controlsFor({

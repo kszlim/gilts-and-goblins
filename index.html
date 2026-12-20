@@ -3,21 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0b192a">
+  <meta name="theme-color" content="#101b2f">
   <meta name="description" content="A castle defense game with a working bond market. Recruit a hero, master spells or build a fortune. Play Gilts &amp; Goblins in your browser.">
-  <title>Gilts &amp; Goblins · The Gilded Siege</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="play/icons/goblin-32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="play/icons/goblin-180.png">
-  <link rel="manifest" href="play/manifest.webmanifest">
-  <link rel="preload" href="play/assets/fonts/AlegreyaSC-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script src="site.js" defer></script>
+  <title>Gilts &amp; Goblins · Aster Pass</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="play/icons/goblin-32.png?v=4bb6e4fc11e53c05c088">
+  <link rel="apple-touch-icon" sizes="180x180" href="play/icons/goblin-180.png?v=3e321320516251c722f7">
+  <link rel="manifest" href="play/manifest.webmanifest?v=7494adc9f3f826bd3715">
+  <link rel="preload" href="play/assets/fonts/AlegreyaSC-ExtraBold.ttf?v=d485e1fea222301f8600" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css?v=4b6c6d60a9696a7ac6ab">
+  <script src="site.js?v=9bde9ad64145d8f91020" defer></script>
+  <link rel="stylesheet" href="play/mint.css?v=049b27871c7354d63a0f">
+  <script type="module" src="play/mint.mjs?v=cbdbd91bf65529218e1e"></script>
 </head>
 <body>
   <a class="skip" href="#game">Skip to game</a>
   <header>
     <nav class="wrap" aria-label="Main">
-      <a class="brand" href="./"><img src="icon.png" alt="" width="50" height="50">Gilts &amp; Goblins</a>
+      <a class="brand" href="./"><img src="icon.png?v=0a8c78b3d86f263da8e4" alt="" width="50" height="50">Gilts &amp; Goblins</a>
       <a class="chapter" href="#game">How to play</a>
       <a class="chapter" href="#paths">Paths of power</a>
       <a class="get" href="#downloads">Downloads <span aria-hidden="true">↓</span></a>
@@ -27,29 +29,28 @@
     <section class="hero" aria-labelledby="title">
       <div class="wrap scene">
         <div class="intro">
-          <p class="kicker"><span aria-hidden="true">✦</span> The Gilded Siege</p>
-          <h1 id="title">Gilts <i>&amp;</i><br> Goblins</h1>
+          <p class="kicker"><span aria-hidden="true">✦</span> Aster Pass</p>
+          <h1 id="title" data-pixel-title>Gilts <i>&amp;</i><br> Goblins</h1>
           <p class="motto">Hold the walls. Balance the books.</p>
           <p class="lead">Your army wants paying. The bank wants interest. The goblins just want in.</p>
           <div class="buttons">
-            <a class="button play" href="play/" id="play-link"><img src="play/assets/art/menu/trademan-front-door-emblem-v1.png" alt="" width="34" height="34">Play in browser</a>
+            <a class="button play" href="play/" id="play-link"><img src="play/assets/art/menu/trademan-front-door-emblem-v1.png?v=fce2e463018a5d9e427f" alt="" width="34" height="34">Play in browser</a>
             <a class="button secondary" href="#downloads">Get the game</a>
           </div>
           <p class="small">Free to play &nbsp; · &nbsp; No account needed</p>
         </div>
-        <div class="portrait" aria-hidden="true">
-          <img src="play/assets/art/menu/goblin-hoard-v1.png" width="1254" height="1254" alt="" fetchpriority="high">
-          <span class="spark"></span>
+        <div class="portrait" aria-hidden="true" data-weighmaster>
+          <img src="play/assets/art/menu/goblin-hoard-v1.png?v=58276977eee8c87efd38" width="1254" height="1254" alt="" fetchpriority="high">
         </div>
       </div>
     </section>
     <section id="game" class="wrap game">
       <div class="reel">
-        <video src="play/preview.mp4" controls playsinline preload="none" poster="castle.png"
+        <video src="play/preview.mp4?v=f5a7b92aba485ba087c5" controls playsinline preload="none" poster="castle.png?v=2a86602cb80a348f9440"
                aria-label="22 seconds of gameplay with spells, workshop upgrades, the Treasury and Hero tactics"
                width="1280" height="720">
-          <track kind="captions" src="play/preview.vtt" srclang="en" label="English">
-          Watch the <a href="play/preview.mp4">gameplay preview</a>.
+          <track kind="captions" src="play/preview.vtt?v=5cb689cbc770618070a5" srclang="en" label="English">
+          Watch the <a href="play/preview.mp4?v=f5a7b92aba485ba087c5">gameplay preview</a>.
         </video>
       </div>
       <div>
@@ -68,15 +69,15 @@
         <h2 id="paths-title">Five paths of power</h2>
         <div class="paths" role="group" aria-label="Explore the five paths">
           <button aria-pressed="true" aria-controls="path-summary" data-path="hero">
-            <img src="play/assets/art/paths/hero-crest-v1.png" width="84" height="84" alt="">Hero</button>
+            <img src="play/assets/art/paths/hero-crest-v1.png?v=aa6af799f9e6ca5f6b0e" width="84" height="84" alt="">Hero</button>
           <button aria-pressed="false" aria-controls="path-summary" data-path="archmage">
-            <img src="play/assets/art/paths/archmage-crest-v1.png" width="84" height="84" alt="">Archmage</button>
+            <img src="play/assets/art/paths/archmage-crest-v1.png?v=2efe50245ae99fdd371c" width="84" height="84" alt="">Archmage</button>
           <button aria-pressed="false" aria-controls="path-summary" data-path="warlord">
-            <img src="play/assets/art/paths/warlord-crest-v1.png" width="84" height="84" alt="">Warlord</button>
+            <img src="play/assets/art/paths/warlord-crest-v1.png?v=5af50d82b08e8df60363" width="84" height="84" alt="">Warlord</button>
           <button aria-pressed="false" aria-controls="path-summary" data-path="tycoon">
-            <img src="play/assets/art/paths/tycoon-crest-v1.png" width="84" height="84" alt="">Tycoon</button>
+            <img src="play/assets/art/paths/tycoon-crest-v1.png?v=2851edb3568b1cb00b49" width="84" height="84" alt="">Tycoon</button>
           <button aria-pressed="false" aria-controls="path-summary" data-path="clickmaster">
-            <img src="play/assets/art/paths/clickmaster-crest-v1.png" width="84" height="84" alt="">ClickMaster</button>
+            <img src="play/assets/art/paths/clickmaster-crest-v1.png?v=49c6288515e69fbfbc0a" width="84" height="84" alt="">ClickMaster</button>
         </div>
         <div id="path-summary" aria-live="polite">
           <h3>Lead with a champion</h3>

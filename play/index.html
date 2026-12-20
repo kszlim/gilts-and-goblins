@@ -3,12 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0c192b">
+  <meta name="theme-color" content="#101b2f">
   <title>Play Gilts &amp; Goblins</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="icons/goblin-32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="icons/goblin-180.png">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="play.css">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/goblin-32.png?v=4bb6e4fc11e53c05c088">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/goblin-180.png?v=3e321320516251c722f7">
+  <link rel="manifest" href="manifest.webmanifest?v=7494adc9f3f826bd3715">
+  <link rel="stylesheet" href="play.css?v=4b7202c09a3d8adbe600">
+  <link rel="stylesheet" href="mint.css?v=049b27871c7354d63a0f">
+  <script type="module" src="mint.mjs?v=cbdbd91bf65529218e1e"></script>
 </head>
 <body>
   <nav aria-label="Game controls">
@@ -20,13 +22,13 @@
       <canvas id="game" tabindex="0" aria-label="Gilts and Goblins"></canvas>
       <section id="intro" aria-labelledby="title">
         <div class="launch">
-          <img class="hoard" alt="" src="assets/art/menu/goblin-hoard-v1.png">
+          <div class="hoard" data-weighmaster aria-hidden="true"><img alt="" width="1254" height="1254" src="assets/art/menu/goblin-hoard-v1.png?v=58276977eee8c87efd38"></div>
           <div class="notice">
             <div class="mark">
-              <img alt="" src="assets/art/menu/trademan-front-door-emblem-v1.png">
-              <p>The Gilded Siege</p>
+              <img alt="" src="assets/art/menu/trademan-front-door-emblem-v1.png?v=fce2e463018a5d9e427f">
+              <p>Aster Pass</p>
             </div>
-            <h1 id="title">Gilts &amp; Goblins</h1>
+            <h1 id="title" data-pixel-title>Gilts &amp; Goblins</h1>
             <p id="hint">Hold the walls. Balance the books.</p>
             <button id="start">Enter the kingdom</button>
             <progress aria-label="Downloading the game" id="loading" max="100" hidden></progress>
@@ -36,6 +38,6 @@
       </section>
     </div>
   </main>
-  <script type="module" src="launch.mjs"></script>
+  <script type="module" src="launch.mjs?v=e8a52e94c48ac06a5a2f"></script>
 </body>
 </html>

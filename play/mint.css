@@ -1,0 +1,70 @@
+:root {
+  --night:#101a2c;
+  --panel:#152a43;
+  --base:#101b2f;
+  --surface:#14263e;
+  --deep:#091221;
+  --text:#fff6da;
+  --muted:#ccdbeb;
+  --brass:#ffe47f;
+  --gold:#ffe47f;
+  --green:#a4f5d5;
+}
+.brand img,.paths img,.mark img,.play img,.hoard img,.portrait img { image-rendering:pixelated }
+[data-weighmaster]{position:relative;aspect-ratio:1}
+[data-weighmaster] img{display:block;width:100%;height:auto}
+[data-weighmaster].moving img{opacity:0}
+.assayer-cels {
+  position:absolute;inset:-1.675%;background-repeat:no-repeat;
+  background-size:300% 300%;image-rendering:pixelated;
+  filter:drop-shadow(0 7px 0 #0e112858);pointer-events:none;
+}
+.typed-name{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+h1.stamped{position:relative;min-width:0;line-height:0;letter-spacing:normal}
+.letterpress{display:inline-block;max-width:100%;image-rendering:pixelated;filter:drop-shadow(0 3px 0 #99431c) drop-shadow(0 3px 0 #271833)}
+.scene .kicker{color:var(--green)}
+.intro .buttons .button,#start{
+  border:solid transparent;border-width:9px 10px;
+  border-image:url(trim/Command.png?v=f0801475b800f21bb80a) 9 10 fill / 10px 12px / 0 stretch;
+  border-radius:0;image-rendering:pixelated;box-shadow:none;
+  color:var(--ivory,#fff6da);padding:6px 17px;
+  background:var(--night) padding-box;text-shadow:none;
+}
+.intro .buttons .play,#start{
+  border-image-source:url(trim/Gold.png?v=c625f2a7e940e4c9402f);background-color:var(--brass);color:#322033;font-weight:820;
+}
+.intro .buttons .button:is(:hover,:focus-visible),#start:is(:hover,:focus-visible){
+  filter:brightness(1.1);outline-offset:3px;
+}
+#start:disabled{cursor:progress;border-image-source:url(trim/Choice.png?v=cecfb3ac724156e25f05);background-color:var(--night);color:var(--ivory)}
+nav .get,.paths button,.builds a,.reel{border-radius:4px}
+.hero{image-rendering:pixelated}
+.hero .portrait{width:min(104%,627px);margin:1rem 0 1.3rem -1%;align-self:center}
+.hero .intro{min-width:0}
+#intro{
+  background:linear-gradient(90deg,#101b2ff8,#14263eea 33%,#14263e60 88%),#0e1c2e url(assets/art/ui/guildhall-v1.png?v=b72c8a756b42608a36fc) center / cover;
+}
+.notice{min-width:0}
+.notice h1.stamped{margin:19px 0}
+.mark p{color:var(--green)}
+@media(max-width:730px){
+  .hero .portrait{width:min(72vw,36svh,320px);margin:18px auto 0}
+  .hero h1.stamped{margin:1rem auto 1.16rem}
+  .hero .buttons .button{padding-inline:10px}
+}
+@media(max-aspect-ratio:4/5){
+  #intro{background:linear-gradient(0deg,#101b2f 5%,#101b2fec 46%,#14263e69),#14263e url(assets/art/ui/guildhall-v1.png?v=b72c8a756b42608a36fc) 60% top / auto 65% no-repeat}
+}
+@media(max-height:510px) and (orientation:landscape){
+  .notice h1.stamped{margin:10px 0 12px}
+  #start{padding:4px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  [data-weighmaster] .assayer-cels{display:none}
+  [data-weighmaster].moving img{opacity:1}
+}
+@media(forced-colors:active){
+  .intro .buttons .button,.intro .buttons .play,#start,#start:disabled{
+    border:2px solid ButtonText;color:ButtonText;background:ButtonFace
+  }
+}
