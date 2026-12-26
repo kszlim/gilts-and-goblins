@@ -1,51 +1,51 @@
 {
   "product": "Gilts & Goblins",
-  "version": "0.1.7",
-  "tag": "nightly-20261220-163347-c4381a4b73-1",
-  "date": "2026-12-20T16:33:48.626745+00:00",
-  "source_commit": "c4381a4b73bb78ce6f228b96505d29e0c27d39f1",
-  "packaging_commit": "c4381a4b73bb78ce6f228b96505d29e0c27d39f1",
-  "source_run_id": "50648281451",
-  "windows_package_run_id": "50648281451",
-  "linux_build_run_id": "50648281451",
-  "android_package_commit": "c4381a4b73bb78ce6f228b96505d29e0c27d39f1",
+  "version": "0.1.8",
+  "tag": "nightly-20261226-040328-a1ae63d88c-1",
+  "date": "2026-12-26T04:03:37.997228+00:00",
+  "source_commit": "a1ae63d88c9307f2cbf7dd8af28b6505909b6252",
+  "packaging_commit": "a1ae63d88c9307f2cbf7dd8af28b6505909b6252",
+  "source_run_id": "51888843501",
+  "windows_package_run_id": "51888843501",
+  "linux_build_run_id": "51888843501",
+  "android_package_commit": "a1ae63d88c9307f2cbf7dd8af28b6505909b6252",
   "skipped_platforms": [],
-  "validation_note": "Windows is unsigned. Android performance varies by device. The five main paths met the balance targets in a limited simulation study, with Mage still weaker than the other Hero classes.",
+  "validation_note": "Windows is unsigned. Android performance varies by device. The gameplay rules are unchanged from 0.1.7. The Mage still trails the Ranger and Warrior in the earlier Full-density study.",
   "arc_build_run_id": null,
-  "web_build_run_id": "50648281451",
-  "android_build_run_id": "50648281451",
-  "windows_smoke_run_id": "50648281451",
-  "fingerprint": "b87bdb9ad38b30e15522123fe4926dd0d30a0d373ff3fb28b5394fd225ca1d09",
+  "web_build_run_id": "51888843501",
+  "android_build_run_id": "51888843501",
+  "windows_smoke_run_id": "51888843501",
+  "fingerprint": "653b494b19cb827740cb66b492f065547b18fc30dc93ac7a79d7d8cc53ee75f1",
   "assets": [
     {
       "name": "gilts-goblins-android-arm64.apk",
-      "size": 105846681,
-      "sha256": "43358c1ac0b9750e39fc80ea4d92d3425eb74c6641f673d630432565d03c30c5",
-      "url": "https://github.com/kszlim/gilts-and-goblins/releases/download/nightly-20261220-163347-c4381a4b73-1/gilts-goblins-android-arm64.apk"
+      "size": 104588725,
+      "sha256": "63f6bd49e6c81b68def6b8033e4cc97e81b14011f4ee43d9233b5c463b8ca94b",
+      "url": "https://github.com/kszlim/gilts-and-goblins/releases/download/nightly-20261226-040328-a1ae63d88c-1/gilts-goblins-android-arm64.apk"
     },
     {
       "name": "gilts-goblins-linux-x86_64.AppImage",
-      "size": 35424760,
-      "sha256": "1767fd224edd059dda7e308142ca7e54bd9372d6acad62bb57aba21367c7e798",
-      "url": "https://github.com/kszlim/gilts-and-goblins/releases/download/nightly-20261220-163347-c4381a4b73-1/gilts-goblins-linux-x86_64.AppImage"
+      "size": 34941432,
+      "sha256": "8ff20774537e577a586c5903d36d131ada486105ea36b6f6e725a8f2dab66ae0",
+      "url": "https://github.com/kszlim/gilts-and-goblins/releases/download/nightly-20261226-040328-a1ae63d88c-1/gilts-goblins-linux-x86_64.AppImage"
     },
     {
       "name": "gilts-goblins-macos-arm64.zip",
-      "size": 33165898,
-      "sha256": "e146ee97d32c3ea6804dd84b34315d2d0d41b30c0929f9fc842ff7d9f407019e",
-      "url": "https://github.com/kszlim/gilts-and-goblins/releases/download/nightly-20261220-163347-c4381a4b73-1/gilts-goblins-macos-arm64.zip"
+      "size": 32952512,
+      "sha256": "eeca90474e326223f60286baa3de03ec8e800760e768a12d5d00b70e4804a5df",
+      "url": "https://github.com/kszlim/gilts-and-goblins/releases/download/nightly-20261226-040328-a1ae63d88c-1/gilts-goblins-macos-arm64.zip"
     },
     {
       "name": "gilts-goblins-web.zip",
-      "size": 19765620,
-      "sha256": "57b48547ee636926cb601ae65ebbf363d853815d581e88fad6ab024aef8b6a3c",
-      "url": "https://github.com/kszlim/gilts-and-goblins/releases/download/nightly-20261220-163347-c4381a4b73-1/gilts-goblins-web.zip"
+      "size": 19673442,
+      "sha256": "2e8d143918eca508222b62828c094761c3c80f543add199e5ee55f9ab133a6b3",
+      "url": "https://github.com/kszlim/gilts-and-goblins/releases/download/nightly-20261226-040328-a1ae63d88c-1/gilts-goblins-web.zip"
     },
     {
       "name": "gilts-goblins-windows-x86_64.zip",
-      "size": 34311372,
-      "sha256": "d24632351687a5987aec718e66ee27e5f34bc97a25d77bb8a0f6338742a19229",
-      "url": "https://github.com/kszlim/gilts-and-goblins/releases/download/nightly-20261220-163347-c4381a4b73-1/gilts-goblins-windows-x86_64.zip"
+      "size": 33780113,
+      "sha256": "785f1bf5dfb204336910f0bd07b0796d7e177d2cd2e0788f46b2e814391500b3",
+      "url": "https://github.com/kszlim/gilts-and-goblins/releases/download/nightly-20261226-040328-a1ae63d88c-1/gilts-goblins-windows-x86_64.zip"
     }
   ]
 }
