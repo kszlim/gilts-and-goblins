@@ -1,0 +1,120 @@
+name: Package and verify Apple silicon release
+on:
+  workflow_dispatch:
+    inputs:
+      sha256:
+        description: SHA-256 of the compiled application archive
+        required: true
+        type: string
+      version:
+        description: Application version
+        required: true
+        type: string
+
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.repository == 'kszlim/gilts-and-goblins' && github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - name: Verify the release asset and bundle identity
+        env:
+          PACKAGE_URL: ${{ secrets.MACOS_RELEASE_SMOKE_URL }}
+          EXPECTED: ${{ inputs.sha256 }}
+          VERSION: ${{ inputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, os, pathlib, plistlib, re, stat, urllib.parse, urllib.request, zipfile
+          url = os.environ["PACKAGE_URL"]
+          target = urllib.parse.urlsplit(url)
+          assert target.scheme == "https" and target.netloc == "release-assets.githubusercontent.com"
+          assert re.fullmatch(r"[a-f0-9]{64}", os.environ["EXPECTED"])
+          assert re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", os.environ["VERSION"])
+          with urllib.request.urlopen(url, timeout=90) as r:
+              data = r.read(128 * 1024 * 1024 + 1)
+          assert len(data) <= 128 * 1024 * 1024
+          assert hashlib.sha256(data).hexdigest() == os.environ["EXPECTED"]
+          path = pathlib.Path("input.zip")
+          path.write_bytes(data)
+          prefix = "Gilts & Goblins.app/Contents/"
+          with zipfile.ZipFile(path) as z:
+              assert not z.testzip() and len(z.infolist()) == len(set(z.namelist()))
+              for item in z.infolist():
+                  name = item.filename
+                  assert name.startswith(prefix) and ".." not in pathlib.PurePosixPath(name).parts
+                  assert not stat.S_ISLNK(item.external_attr >> 16)
+                  assert name.startswith(prefix + "Resources/") or name in (
+                      prefix + "Info.plist", prefix + "MacOS/gilts-goblins")
+              info = plistlib.loads(z.read(prefix + "Info.plist"))
+              assert info["CFBundleIdentifier"] == "io.github.kszlim.giltsgoblins"
+              assert info["CFBundleShortVersionString"] == os.environ["VERSION"]
+              assert info["CFBundleExecutable"] == "gilts-goblins"
+              assert info["CFBundleIconFile"] == "gilts-goblins.icns"
+              assert z.getinfo(prefix + "Resources/gilts-goblins.icns").file_size > 0
+          print("Verified bundle input", os.environ["EXPECTED"])
+          PY
+      - name: Ad hoc sign and verify the exact Apple silicon download
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir build verify dist
+          bundle="Gilts & Goblins.app"
+          app="build/$bundle"
+          zip=dist/gilts-goblins-macos-arm64.zip
+          ditto -x -k input.zip build
+          lipo "$app/Contents/MacOS/gilts-goblins" -verify_arch arm64
+          codesign --force --deep --sign - "$app"
+          codesign --verify --deep --strict "$app"
+          ditto -c -k --sequesterRsrc --keepParent "$app" "$zip"
+          shasum -a 256 "$zip" | tee dist/checksum.txt
+          ditto -x -k "$zip" verify
+          codesign --verify --deep --strict "verify/$bundle"
+          exe="verify/$bundle/Contents/MacOS/gilts-goblins"
+          lipo "$exe" -verify_arch arm64
+          otool -L "$exe" > dist/libraries.txt
+          swift - "verify/$bundle" <<'SWIFT'
+          import AppKit
+          import Metal
+          let app = URL(fileURLWithPath: CommandLine.arguments[1])
+          let icon = NSWorkspace.shared.icon(forFile: app.path)
+          var bounds = NSRect(x: 0, y: 0, width: 512, height: 512)
+          guard let image = icon.cgImage(forProposedRect: &bounds, context: nil, hints: nil),
+              let png = NSBitmapImageRep(cgImage: image).representation(using: .png, properties: [:])
+          else { fatalError("Missing application icon") }
+          try png.write(to: URL(fileURLWithPath:"dist/macos-icon.png"))
+          guard MTLCreateSystemDefaultDevice() != nil else { fatalError("Metal required for launch check") }
+          SWIFT
+          python3 - "$exe" <<'PY'
+          import os, pathlib, re, subprocess, sys, tempfile
+          executable = pathlib.Path(sys.argv[1]).resolve()
+          with tempfile.TemporaryDirectory() as scratch:
+              env = dict(os.environ, HOME=scratch, CFFIXED_USER_HOME=scratch)
+              with tempfile.TemporaryFile() as logs:
+                  try:
+                      p = subprocess.run([executable], cwd=scratch, env=env, timeout=25,
+                                         stdout=logs, stderr=subprocess.STDOUT)
+                  except subprocess.TimeoutExpired:
+                      code = None
+                  else:
+                      code = p.returncode
+                  logs.seek(0)
+                  text = logs.read().decode(errors="replace")
+              errors = re.compile(r"panicked at|failed to load|Encountered an I/O error|DeviceLost|Present failed|Device is lost|Unable to find a GPU|no suitable graphics adapter",re.I)
+              if code is not None or errors.search(text) or any(v not in text for v in ("Metal","AdapterInfo","Creating new window")):
+                  print(text[-3000:])
+                  raise RuntimeError(f"Metal startup failed, exit code {code}")
+          report = "Signature, architecture, icon, Metal adapter and window verified. Open for 25 seconds."
+          pathlib.Path("dist/launch-status.txt").write_text(report+"\n")
+          print(report)
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: apple-silicon-release
+          path: dist/
+          compression-level: 0
+          retention-days: 1
+          if-no-files-found: error
